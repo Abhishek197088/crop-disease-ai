@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop Disease AI — Detection, Severity &amp; Advisory</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M27 5C14 5 6 13 6 26c13 0 21-8 21-21z' fill='%2316a34a'/%3E%3Cpath d='M6 26L21 11' stroke='%23dcfce7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Ambient Animated Botanical Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <div class="floating-leaves">
+      <svg class="leaf-particle lp-1" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 26c13 0 21-8 21-21z" fill="currentColor"/><path d="M6 26L21 11" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="leaf-particle lp-2" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 26c13 0 21-8 21-21z" fill="currentColor"/></svg>
+      <svg class="leaf-particle lp-3" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 26c13 0 21-8 21-21z" fill="currentColor"/></svg>
+      <svg class="leaf-particle lp-4" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 26c13 0 21-8 21-21z" fill="currentColor"/></svg>
+      <svg class="leaf-particle lp-5" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 26c13 0 21-8 21-21z" fill="currentColor"/></svg>
+      <svg class="leaf-particle lp-6" viewBox="0 0 32 32"><path d="M27 5C14 5 6 13 6 26c13 0 21-8 21-21z" fill="currentColor"/></svg>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-wrap" aria-hidden="true">
+          <span class="logo">🌿</span>
+          <span class="logo-ring"></span>
+        </div>
+        <div>
+          <h1>Crop Disease AI</h1>
+          <p class="subtitle">Leaf Disease Detection, Severity Estimation &amp; Advisory</p>
+        </div>
+      </div>
+      <div class="controls">
+        <span id="statusBadge" class="badge">
+          <span class="status-dot"></span>
+          <span class="status-text">Checking system…</span>
+        </span>
+        <select id="langSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        </select>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <span class="theme-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="diagnose" role="tab" aria-selected="true">
+      <span class="tab-ico">🔬</span> Diagnose Leaf
+    </button>
+    <button class="tab" data-tab="history" role="tab" aria-selected="false">
+      <span class="tab-ico">📊</span> History &amp; Analytics
+    </button>
+    <button class="tab" data-tab="kb" role="tab" aria-selected="false">
+      <span class="tab-ico">📚</span> Disease Knowledge Base
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: DIAGNOSE -->
+    <section id="tab-diagnose" class="tab-panel active">
+      <!-- Animated Hero Showcase -->
+      <section class="hero-banner reveal-up">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            AI Plant Pathology &amp; Lesion Telemetry
+          </div>
+          <h2 class="hero-title">
+            Instant <span class="gradient-text">Leaf Diagnosis</span>, Severity Mapping &amp; Field Advisory
+          </h2>
+          <p class="hero-desc">
+            Upload a leaf photo to detect crop diseases with Grad-CAM explainability, quantify affected leaf area via U-Net / HSV segmentation, and combine live weather risk for localized guidance in English, Hindi, or Punjabi.
+          </p>
+          <div class="hero-actions">
+            <a href="#workspace" class="btn-primary hero-cta" id="scrollToUploadBtn">
+              <span>Start Leaf Scan</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <div class="hero-chips">
+              <span class="mini-chip">🍅 Tomato</span>
+              <span class="mini-chip">🥔 Potato</span>
+              <span class="mini-chip">🫑 Bell Pepper</span>
+            </div>
+          </div>
+          <div class="workflow-strip">
+            <div class="wf-step">
+              <span class="wf-num">01</span>
+              <span>Upload Leaf</span>
+            </div>
+            <div class="wf-line"></div>
+            <div class="wf-step">
+              <span class="wf-num">02</span>
+              <span>AI + Grad-CAM</span>
+            </div>
+            <div class="wf-line"></div>
+            <div class="wf-step">
+              <span class="wf-num">03</span>
+              <span>Severity &amp; Steps</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="scanner-stage">
+            <div class="scanner-hud-top">
+              <span class="hud-tag">LIVE VISION ENGINE</span>
+              <span class="hud-coords">256×256 · RGB</span>
+            </div>
+            <div class="leaf-holo">
+              <svg class="holo-leaf-svg" viewBox="0 0 220 220" fill="none">
+                <defs>
+                  <linearGradient id="leafGrad" x1="30" y1="20" x2="190" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4ade80"/>
+                    <stop offset="55%" stop-color="#16a34a"/>
+                    <stop offset="100%" stop-color="#065f46"/>
+                  </linearGradient>
+                  <radialGradient id="lesionGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fb923c" stop-opacity="0.95"/>
+                    <stop offset="65%" stop-color="#ea580c" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Leaf silhouette -->
+                <path d="M178 34C108 32 54 78 44 166c84-4 136-54 134-132z" fill="url(#leafGrad)" stroke="#86efac" stroke-width="2" stroke-opacity="0.65"/>
+                <!-- Stem & veins -->
+                <path d="M30 182L162 50" stroke="#bbf7d0" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.8"/>
+                <path d="M84 128L76 88M112 100L106 66M138 74L134 50M94 118L134 118M120 92L152 94" stroke="#bbf7d0" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55"/>
+                <!-- Simulated lesion target zones -->
+                <circle cx="118" cy="108" r="22" fill="url(#lesionGlow)" class="lesion-pulse"/>
+                <circle cx="92" cy="134" r="14" fill="url(#lesionGlow)" class="lesion-pulse delay-1"/>
+                <circle cx="118" cy="108" r="10" stroke="#fed7aa" stroke-width="1.5" stroke-dasharray="3 3"/>
+              </svg>
+              <div class="scan-beam"></div>
+              <div class="corner tl"></div>
+              <div class="corner tr"></div>
+              <div class="corner bl"></div>
+              <div class="corner br"></div>
+            </div>
+            <div class="float-badge fb-1">
+              <span class="fb-dot green"></span>
+              <div>
+                <div class="fb-label">Explainability</div>
+                <div class="fb-val">Grad-CAM + U-Net</div>
+              </div>
+            </div>
+            <div class="float-badge fb-2">
+              <span class="fb-dot amber"></span>
+              <div>
+                <div class="fb-label">Weather Risk</div>
+                <div class="fb-val">Open-Meteo Live</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace Grid -->
+      <div id="workspace" class="grid-2">
+        <div class="card card-interactive reveal-up delay-1">
+          <div class="card-head">
+            <span class="step-badge">1</span>
+            <div>
+              <h2>Upload Leaf Photograph</h2>
+              <p class="muted small-inline">Select a crop hint or let the classifier auto-detect</p>
+            </div>
+          </div>
+
+          <div class="crop-selector-wrap">
+            <div class="row crop-row">
+              <label for="cropHint" class="muted small" style="margin:0">Crop:</label>
+              <select id="cropHint">
+                <option value="Auto">Auto-detect</option>
+                <option value="Apple">Apple</option>
+                <option value="Peach">Peach</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Potato">Potato</option>
+                <option value="Pepper">Pepper</option>
+              </select>
+            </div>
+            <div class="quick-crops" id="quickCropChips" aria-label="Quick crop selection">
+              <button type="button" class="crop-chip active" data-crop="Auto">Auto</button>
+              <button type="button" class="crop-chip" data-crop="Tomato">Tomato</button>
+              <button type="button" class="crop-chip" data-crop="Potato">Potato</button>
+              <button type="button" class="crop-chip" data-crop="Pepper">Pepper</button>
+              <button type="button" class="crop-chip" data-crop="Apple">Apple</button>
+              <button type="button" class="crop-chip" data-crop="Peach">Peach</button>
+            </div>
+          </div>
+
+          <label id="dropZone" class="dropzone" for="fileInput">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div id="previewEmpty" class="drop-empty">
+              <div class="upload-icon-wrap">
+                <svg class="upload-svg" viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="10" width="36" height="28" rx="6" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/>
+                  <path d="M24 30V17M24 17l-5 5M24 17l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <strong>Click or drag a leaf image here</strong>
+              <p class="muted">Supports Tomato, Potato, and Bell Pepper leaves (JPG, PNG)</p>
+            </div>
+            <div id="previewFrame" class="preview-frame" hidden>
+              <img id="previewImg" alt="Selected leaf preview" hidden>
+              <div class="preview-scan-overlay" id="previewScanOverlay"></div>
+              <span class="preview-file-pill" id="previewFileName"></span>
+            </div>
+          </label>
+        </div>
+
+        <div class="card card-interactive reveal-up delay-2">
+          <div class="card-head">
+            <span class="step-badge">2</span>
+            <div>
+              <h2>Weather &amp; Environment (Optional)</h2>
+              <p class="muted small-inline">Combine visual symptoms with weather conditions to estimate spread risk</p>
+            </div>
+          </div>
+
+          <div class="row weather-search-row">
+            <input type="text" id="cityInput" placeholder="City (e.g. Nashik, Ludhiana)">
+            <button type="button" id="fetchWeatherBtn" class="btn-secondary">
+              <span class="btn-label">Fetch Live Weather</span>
+            </button>
+          </div>
+          <div id="weatherLoc" class="muted small weather-loc"></div>
+
+          <div class="weather-presets" aria-label="Quick weather presets">
+            <span class="muted small-inline">Presets:</span>
+            <button type="button" class="preset-chip" data-temp="26" data-hum="88" data-rain="12">🌧️ Humid Blight</button>
+            <button type="button" class="preset-chip" data-temp="21" data-hum="74" data-rain="2">⛅ Mild Dew</button>
+            <button type="button" class="preset-chip" data-temp="32" data-hum="38" data-rain="0">☀️ Warm &amp; Dry</button>
+          </div>
+
+          <div class="weather-inputs">
+            <label>Temp (°C)<input type="number" step="0.1" id="tempInput" placeholder="25"></label>
+            <label>Humidity (%)<input type="number" step="1" id="humInput" placeholder="85"></label>
+            <label>Rain (mm)<input type="number" step="0.1" id="rainInput" placeholder="10"></label>
+          </div>
+
+          <button type="button" id="analyseBtn" class="btn-primary full analyse-cta">
+            <span class="btn-spark">✦</span>
+            <span class="btn-text">Analyse Leaf</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="resultArea"></div>
+    </section>
+
+    <!-- TAB 2: HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card reveal-up">
+        <div class="row space-between">
+          <div>
+            <h2>Prediction History &amp; Field Analytics</h2>
+            <p class="muted small-inline">Recent diagnostic scans, severity trends, and condition breakdown</p>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn-danger">Clear History</button>
+        </div>
+        <div id="historyStats" class="kpi-grid"></div>
+        <div id="historyCharts" class="grid-2"></div>
+        <div class="table-wrap">
+          <table id="historyTable">
+            <thead>
+              <tr>
+                <th>Time (UTC)</th>
+                <th>Crop</th>
+                <th>Diagnosis</th>
+                <th>Confidence</th>
+                <th>Severity</th>
+                <th>Weather Risk</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KNOWLEDGE BASE -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="card reveal-up">
+        <div class="row space-between">
+          <div>
+            <h2>Supported Crops &amp; Diseases</h2>
+            <p class="muted small-inline">Reference database of symptoms, pathogens, and healthy baselines</p>
+          </div>
+          <select id="cropFilter">
+            <option value="All">All Crops</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Potato">Potato</option>
+            <option value="Pepper">Pepper</option>
+          </select>
+        </div>
+        <div id="kbGrid" class="kb-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imgModal" class="img-modal" hidden aria-hidden="true">
+    <div class="img-modal-backdrop"></div>
+    <figure class="img-modal-content">
+      <button type="button" id="imgModalClose" class="img-modal-close" aria-label="Close preview">✕</button>
+      <img id="imgModalImg" alt="Enlarged diagnostic view">
+      <figcaption id="imgModalCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
