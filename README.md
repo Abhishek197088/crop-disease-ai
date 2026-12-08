@@ -1,4 +1,12 @@
-# Crop Disease AI (Tomato / Potato / Pepper)
+---
+title: Crop Disease AI
+emoji: 🌿
+colorFrom: green
+colorTo: emerald
+sdk: docker
+app_port: 8000
+---
+
 # Crop Disease AI (Tomato / Potato / Pepper)
 
 Deep Learning-based crop disease detection, U-Net / HSV lesion segmentation, severity estimation, Grad-CAM visual explanations, weather-based disease risk assessment, and multilingual (English / Hindi / Punjabi) agricultural recommendations, served by FastAPI.
